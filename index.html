@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Portal</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="nav-left">
+        <h2 class="logo">JobPortal</h2>
+
+        <nav class="nav-links">
+          <a href="#">Home</a>
+          <a href="#">Find Jobs</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <a href="#" class="saved-link">
+          Saved Jobs <span id="saved-count">0</span>
+        </a>
+
+        <div class="profile-section">
+          <div class="profile-icon" id="profile-btn">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <a href="#"><i class="fa-regular fa-address-book"></i>Profile</a>
+            <a href="#"><i class="fa-solid fa-star"></i>My Review</a>
+            <a href="#"><i class="fa-solid fa-gear"></i>Settings</a>
+            <a href="#">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- search section -->
+
+    <section class="search-section">
+      <div class="search-container">
+        <div class="input-group">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="search-title"
+            placeholder="Job title or keyword"
+          />
+        </div>
+
+        <div class="input-group">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <input type="text" id="search-location" placeholder="Location" />
+        </div>
+
+        <button id="search-btn">Find Jobs</button>
+      </div>
+    </section>
+
+    <!-- Job section -->
+    <section class="jobs-section">
+      <div class="jobs-layout">
+        <div class="jobs-list" id="jobs-container"></div>
+
+        <div class="job-details" id="job-details">
+            <p>select a job to see details</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/script.js"></script>
+    <script src="js/jobs.js"></script>
+  </body>
+</html>
