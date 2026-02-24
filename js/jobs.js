@@ -4,52 +4,61 @@ const jobs = [
     title: "Frontend Developer",
     company: "Tech Solutions",
     location: "Chennai",
-    salary: "$15,000 -$30,000",
+    salary: "$15,000 - $30,000",
     type: "Full-time",
-    benefits: ["paid sick time"],
+    benefits: ["Paid Sick Leave"],
   },
   {
     id: 2,
     title: "Backend Developer",
     company: "Code Labs",
     location: "Coimbatore",
-    salary: "$20,000 -$60,000",
+    salary: "$20,000 - $60,000",
     type: "Full-time",
-    benefits: ["Health insurance"],
+    benefits: ["Health Insurance"],
   },
   {
     id: 3,
     title: "React Developer",
-    company: "Innovate Tech",
-    location: "Bangalore",
-    salary: "$25,000 -$30,000",
+    company: "Cynosure Tech",
+    location: "Chennai",
+    salary: "$15,000 - $30,000",
     type: "Fresher",
     benefits: ["Provident Fund"],
   },
   {
     id: 4,
-    title: "FullStack Developer",
-    company: "Delliote",
-    location: "Hyderabad",
-    salary: "$20,000 -$50,000",
-    type: "Full-time",
+    title: "React Developer",
+    company: "Innovate Tech",
+    location: "Bangalore",
+    salary: "$25,000 - $30,000",
+    type: "Fresher",
     benefits: ["Provident Fund"],
   },
   {
     id: 5,
-    title: "FullStack Developer (MERN)",
-    company: "Cubernet Tech",
-    location: "Chennai",
-    salary: "$15,000 -$50,000",
+    title: "FullStack Developer",
+    company: "Deloitte",
+    location: "Hyderabad",
+    salary: "$20,000 - $50,000",
     type: "Full-time",
-    benefits: ["paid sick"],
+    benefits: ["Provident Fund"],
   },
   {
     id: 6,
-    title: "python Developer",
+    title: "FullStack Developer (MERN)",
+    company: "Cubernet Tech",
+    location: "Chennai",
+    salary: "$15,000 - $50,000",
+    type: "Full-time",
+    benefits: ["Paid Leave"],
+  },
+  {
+    id: 7,
+    title: "Python Developer",
     company: "Timing",
     location: "Hyderabad",
-    salary: "$18,000 -$40,000",
+    salary: "$18,000 - $40,000",
     type: "Full-time",
     benefits: ["Provident Fund"],
   },
@@ -57,6 +66,62 @@ const jobs = [
 
 const jobsContainer = document.getElementById("jobs-container");
 const jobDetails = document.getElementById("job-details");
+const jobsLayout = document.querySelector(".jobs-layout");
+
+function renderJobs(jobArray) {
+  jobsContainer.innerHTML = "";
+  jobsLayout.classList.remove("no-jobs");
+
+  if (jobArray.length === 0) {
+    jobsContainer.innerHTML = `
+      <div class="no-results">
+        <h3>No Jobs Found</h3>
+        <p>Try changing your search keyword.</p>
+      </div>
+    `;
+    jobDetails.innerHTML = "";
+    jobsLayout.classList.add("no-jobs");
+    return;
+  }
+
+  jobArray.forEach((job, index) => {
+    const card = document.createElement("div");
+    card.classList.add("job-card");
+
+    card.innerHTML = `
+      <div class="job-header">
+        <div class="job-info">
+          <div class="job-title">${job.title}</div>
+          <div class="job-company">${job.company}</div>
+          <div class="job-location">${job.location}</div>
+        </div>
+        <i class="fa-regular fa-bookmark save-icon"></i>
+      </div>
+
+      <div class="job-badges">
+        <span class="badge salary">${job.salary}</span>
+        <span class="badge">${job.type}</span>
+        ${job.benefits.map(b => `<span class="badge">${b}</span>`).join("")}
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      document
+        .querySelectorAll(".job-card")
+        .forEach(c => c.classList.remove("active"));
+
+      card.classList.add("active");
+      showJobDetails(job);
+    });
+
+    jobsContainer.appendChild(card);
+
+    if (index === 0) {
+      card.classList.add("active");
+      showJobDetails(job);
+    }
+  });
+}
 
 function showJobDetails(job) {
   jobDetails.innerHTML = `
@@ -89,52 +154,4 @@ function showJobDetails(job) {
   `;
 }
 
-function renderJobs(jobArray) {
-  jobsContainer.innerHTML = "";
-
-  jobArray.forEach((job) => {
-    const card = document.createElement("div");
-    card.classList.add("job-card");
-    card.addEventListener("click", () => {
-      showJobDetails(job);
-
-      document
-        .querySelectorAll(".job-card")
-        .forEach((c) => c.classList.remove("active"));
-
-      card.classList.add("active");
-    });
-
-    card.innerHTML = `
-  <div class="job-header">
-    <div class="job-info">
-      <div class="job-title">${job.title}</div>
-      <div class="job-company">${job.company}</div>
-      <div class="job-location">${job.location}</div>
-    </div>
-
-    <div class="save-icon">
-      <i class="fa-regular fa-bookmark"></i>
-    </div>
-  </div>
-
-  <div class="job-badges">
-    <span class="badge salary">${job.salary}</span>
-    <span class="badge">${job.type}</span>
-    ${job.benefits.map((b) => `<span class="badge">${b}</span>`).join("")}
-  </div>
-`;
-    jobsContainer.appendChild(card);
-  });
-}
-
 renderJobs(jobs);
-
-if (jobs.length > 0) {
-  showJobDetails(jobs[0]);
-
-  const firstCard = document.querySelector(".job-card");
-  if (firstCard) {
-    firstCard.classList.add("active");
-  }
-}
